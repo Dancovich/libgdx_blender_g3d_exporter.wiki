@@ -1,0 +1,7 @@
+### Setting maximum bones per vertex
+
+**If your Blender mesh object has too many bones consider splitting it into different parts** - The default shader in LibGDX supports 12 bones per face. This limit can be increased in code (setting the `DefaultShader.Config.numBones` property) but if some of your faces are weighted to more than 12 bones (surpassing the default of 4 per vertex) consider splitting your mesh into multiple parts where each part's faces have at most 12 bones.
+
+To do that you can use multiple objects or you can use multiple materials. When using multiple materials, use the "Assign" button to assign each material to part of your mesh (select the vertices that make the part and hit "assign" in the Material panel), the exporter will create a mesh part for each group of vertices assigned to a different material. 
+
+The reason for this is that a bone is nothing more than a 4x4 matrix, meaning that each bone is composed of 16 floating point values giving a total of 192 floats for 12 bones. On a GPU there is a limited number of floats that can be stored per render pass - it varies depending of the GPU but to give an example the PowerVR SGX supports 512 floats on the vertex shader. Bottom line, try to keep the number of bones per object low. More info on the matter [can be found here](http://www.badlogicgames.com/forum/viewtopic.php?f=11&t=12910).
